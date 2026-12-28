@@ -31,8 +31,6 @@
             --orange-bg:      #fef0e3;
             --red:            #c0392b;
             --red-bg:         #fdecea;
-            --purple:         #6d3fc0;
-            --purple-bg:      #f0eaf8;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
             --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
             --mono:  'JetBrains Mono', monospace;
@@ -50,9 +48,7 @@
         .topbar-text { min-width: 0; overflow: hidden; }
         .topbar-name { font-family: var(--serif); font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .topbar-name span { color: var(--accent); }
-        .topbar-sub { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.06em; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .topbar-clock { font-family: var(--mono); font-size: 0.82rem; color: var(--text-secondary); background: var(--bg-input); padding: 0.3rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border); letter-spacing: 0.05em; flex-shrink: 0; white-space: nowrap; }
-        @media (max-width: 480px) { .topbar { padding: 0 1rem; } .topbar-sub { display: none; } .topbar-clock { font-size: 0.72rem; padding: 0.25rem 0.5rem; } }
+        @media (max-width: 480px) { .topbar { padding: 0 1rem; } }
 
         /* LAYOUT */
         .main-layout { max-width: 1300px; margin: 0 auto; padding: 1.75rem 1.5rem; display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start; }
@@ -60,34 +56,8 @@
         @media (max-width: 480px) { .main-layout { padding: 1rem 0.75rem; gap: 1rem; } }
 
         /* STATS */
-        .stats-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
-        @media (max-width: 800px) { .stats-row { grid-template-columns: repeat(3,1fr); } }
-        @media (max-width: 500px) { .stats-row { grid-template-columns: repeat(2,1fr); } }
-        .stat-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; align-items: center; gap: 0.875rem; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s; }
-        .stat-card:hover { box-shadow: var(--shadow-md); }
-        .stat-icon { width: 38px; height: 38px; border-radius: var(--radius-sm); display: grid; place-items: center; font-size: 0.95rem; flex-shrink: 0; }
-        .stat-icon.total   { background: var(--accent-light); color: var(--accent); }
-        .stat-icon.pending { background: var(--yellow-bg);    color: var(--yellow); }
-        .stat-icon.fixing  { background: var(--orange-bg);    color: var(--orange); }
-        .stat-icon.done    { background: var(--green-bg);     color: var(--green);  }
-        .stat-icon.month   { background: var(--purple-bg);    color: var(--purple); }
-        .stat-num { font-family: var(--mono); font-size: 1.6rem; font-weight: 500; line-height: 1; }
-        .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; letter-spacing: 0.04em; }
-
-        /* ANALYTICS */
-        .analytics-row { grid-column: 1 / -1; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; box-shadow: var(--shadow-sm); }
-        .analytics-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-        .analytics-title { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem; }
-        .analytics-title i { color: var(--accent); }
-        .analytics-year-label { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); }
-        .chart-wrap { display: flex; gap: 0.6rem; align-items: flex-end; height: 110px; }
-        .chart-bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
-        .chart-bar-outer { width: 100%; background: var(--bg-input); border-radius: 3px 3px 0 0; height: 80px; position: relative; overflow: hidden; border: 1px solid var(--border); }
-        .chart-bar-inner { width: 100%; position: absolute; bottom: 0; background: var(--accent); border-radius: 2px 2px 0 0; transition: height 0.5s ease; }
-        .chart-bar-inner.has-urgent { background: linear-gradient(to top, var(--red) 0%, var(--accent) 100%); }
-        .chart-bar-num { font-family: var(--mono); font-size: 0.68rem; color: var(--text-secondary); font-weight: 500; min-height: 1em; }
-        .chart-bar-label { font-size: 0.65rem; color: var(--text-muted); text-align: center; line-height: 1.3; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .chart-empty { width: 100%; text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 2rem 0; }
+        .stats-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; font-size: 0.875rem; color: var(--text-muted); }
+        .stats-row b { font-family: var(--mono); font-size: 1.05rem; font-weight: 500; color: var(--text-primary); margin-left: 0.3rem; }
 
         /* PANEL */
         .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); position: sticky; top: 72px; }
@@ -150,9 +120,8 @@
         .repair-card.status-pending   { border-left-color: var(--yellow); }
         .repair-card.status-fixing    { border-left-color: var(--orange); }
         .repair-card.status-completed { border-left-color: var(--green); }
-        .repair-card.is-urgent { box-shadow: 0 0 0 1.5px rgba(192,57,43,0.3), var(--shadow-sm); }
 
-        .urgent-banner { background: var(--red-bg); border-bottom: 1px solid rgba(192,57,43,0.2); padding: 0.28rem 1.25rem; font-size: 0.68rem; font-weight: 700; color: var(--red); letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.4rem; }
+        .urgent-tag { font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 3px; background: var(--red); color: white; }
 
         .card-inner { padding: 1rem 1.25rem; }
         .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; gap: 0.5rem; }
@@ -253,47 +222,19 @@
         <div class="topbar-logo"><i class="fas fa-wrench"></i></div>
         <div class="topbar-text">
             <div class="topbar-name">大湖農工 <span>設備組維修紀錄</span></div>
-            <div class="topbar-sub">EQUIPMENT MAINTENANCE LOG · v4.0</div>
         </div>
     </div>
-    <div class="topbar-clock" id="clock">--:--:--</div>
 </nav>
 
 <div class="main-layout">
 
     <!-- STATS -->
     <div class="stats-row">
-        <div class="stat-card">
-            <div class="stat-icon total"><i class="fas fa-clipboard-list"></i></div>
-            <div><div class="stat-num" id="stat-total">0</div><div class="stat-label">全部紀錄</div></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon pending"><i class="fas fa-clock"></i></div>
-            <div><div class="stat-num" id="stat-pending">0</div><div class="stat-label">待處理</div></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon fixing"><i class="fas fa-screwdriver-wrench"></i></div>
-            <div><div class="stat-num" id="stat-fixing">0</div><div class="stat-label">處理中</div></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon done"><i class="fas fa-circle-check"></i></div>
-            <div><div class="stat-num" id="stat-done">0</div><div class="stat-label">已完成</div></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon month"><i class="fas fa-calendar-check"></i></div>
-            <div><div class="stat-num" id="stat-month">0</div><div class="stat-label">本月完成</div></div>
-        </div>
-    </div>
-
-    <!-- CHART -->
-    <div class="analytics-row">
-        <div class="analytics-header">
-            <div class="analytics-title"><i class="fas fa-chart-bar"></i>各分類損壞次數</div>
-            <div class="analytics-year-label" id="analyticsLabel"></div>
-        </div>
-        <div class="chart-wrap" id="chartWrap">
-            <div class="chart-empty">尚無紀錄資料</div>
-        </div>
+        <span>全部<b id="stat-total">0</b></span>
+        <span>待處理<b id="stat-pending">0</b></span>
+        <span>處理中<b id="stat-fixing">0</b></span>
+        <span>已完成<b id="stat-done">0</b></span>
+        <span>本月完成<b id="stat-month">0</b></span>
     </div>
 
     <!-- FORM -->
@@ -457,8 +398,6 @@ const STATUS = {
     fixing:    { label:'處理中', badge:'badge-fixing',    next:'completed' },
     completed: { label:'已完成', badge:'badge-completed', next:'pending'   },
 };
-const CATS = ['桌機／主機','筆電／平板','螢幕／顯示器','鍵盤／滑鼠／週邊','投影機／電子白板','網路／交換器','印表機／掃描器','其他硬體'];
-const CATS_SHORT = {'桌機／主機':'桌機','筆電／平板':'筆電','螢幕／顯示器':'螢幕','鍵盤／滑鼠／週邊':'週邊','投影機／電子白板':'投影機','網路／交換器':'網路','印表機／掃描器':'印表機','其他硬體':'其他'};
 
 function esc(s) { if(!s) return ''; const d=document.createElement('div'); d.textContent=String(s); return d.innerHTML; }
 function genId() {
@@ -475,8 +414,6 @@ function localDate() {
     return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
 }
 
-function updateClock() { document.getElementById('clock').textContent = new Date().toLocaleTimeString('zh-TW',{hour12:false}); }
-setInterval(updateClock,1000); updateClock();
 
 function updateStats() {
     const now=new Date(), ym=now.getFullYear()*100+now.getMonth();
@@ -491,30 +428,6 @@ function updateStats() {
     document.getElementById('stat-month').textContent    = monthDone;
 }
 
-function renderChart() {
-    const year = new Date().getFullYear();
-    const yearRepairs = repairs.filter(r=>r.createdAt && new Date(r.createdAt).getFullYear()===year);
-    document.getElementById('analyticsLabel').textContent = year+' 年累計';
-    const wrap = document.getElementById('chartWrap');
-    if (!repairs.length) { wrap.innerHTML='<div class="chart-empty">尚無紀錄資料</div>'; return; }
-    if (!yearRepairs.length) { wrap.innerHTML=`<div class="chart-empty">${year} 年還沒有紀錄</div>`; return; }
-    const counts={}, urgCounts={};
-    CATS.forEach(c=>{ counts[c]=0; urgCounts[c]=0; });
-    yearRepairs.forEach(r=>{ if(r.category && counts[r.category]!==undefined){ counts[r.category]++; if(r.urgent) urgCounts[r.category]++; } });
-    const max=Math.max(...Object.values(counts),1);
-    wrap.innerHTML=CATS.map(cat=>{
-        const n=counts[cat], pct=Math.round(n/max*100), hasUrg=urgCounts[cat]>0;
-        const tip=`${cat}：${n} 件${hasUrg?`（含緊急 ${urgCounts[cat]} 件）`:''}`;
-        return `<div class="chart-bar-group" title="${esc(tip)}">
-            <div class="chart-bar-num">${n||''}</div>
-            <div class="chart-bar-outer">
-                <div class="chart-bar-inner${hasUrg?' has-urgent':''}" style="height:${pct}%"></div>
-            </div>
-            <div class="chart-bar-label">${esc(CATS_SHORT[cat]||cat)}</div>
-        </div>`;
-    }).join('');
-}
-
 function getFiltered() {
     return repairs.filter(r=>{
         if(currentFilter==='urgent') return r.urgent;
@@ -526,7 +439,7 @@ function getFiltered() {
 }
 
 function renderRepairs() {
-    updateStats(); renderChart();
+    updateStats();
     const list=document.getElementById('repairList'), filtered=getFiltered();
     if(!filtered.length){
         list.innerHTML=`<div class="empty-state"><i class="fas fa-clipboard-check empty-icon"></i><p class="empty-text">${repairs.length===0?'目前沒有維修紀錄':'沒有符合條件的紀錄'}</p></div>`;
@@ -539,11 +452,11 @@ function renderRepairs() {
         const isDone=item.status==='completed';
         const isCollapsed=isDone&&collapsedSet.has(item.id);
         return `
-        <div class="repair-card status-${esc(item.status)}${item.urgent?' is-urgent':''}" style="animation-delay:${delay}ms" id="card-${item.id}">
-            ${item.urgent?`<div class="urgent-banner"><i class="fas fa-bolt"></i> 緊急</div>`:''}
+        <div class="repair-card status-${esc(item.status)}" style="animation-delay:${delay}ms" id="card-${item.id}">
             <div class="card-inner">
                 <div class="card-top">
                     <div class="card-meta">
+                        ${item.urgent?`<span class="urgent-tag">緊急</span>`:''}
                         <span class="status-badge ${s.badge}" onclick="cycleStatus('${item.id}')" title="點擊切換狀態">${esc(s.label)}</span>
                         <span class="category-tag">${esc(item.category||'未分類')}</span>
                         <span class="source-tag">${esc(item.source||'—')}</span>
