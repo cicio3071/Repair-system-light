@@ -449,7 +449,7 @@ function loadData() {
 }
 function saveData() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(repairs)); return true; }
-    catch(e) { showToast('儲存失敗','error'); return false; }
+    catch(e) { showToast('儲存失敗，這次的變更沒有存進去','error'); return false; }
 }
 
 const STATUS = {
@@ -603,29 +603,39 @@ function closeNotes(id) { document.getElementById(`ne-${id}`).classList.remove('
 function saveNotes(id) {
     const item=repairs.find(r=>r.id===id); if(!item) return;
     const val=document.getElementById(`nt-${id}`).value;
-    item.notes=val; saveData();
+    const old=item.notes; item.notes=val;
+    if(!saveData()){ item.notes=old; return; }
     const d=document.getElementById(`nd-${id}`), empty=!val||!val.trim();
     d.className='notes-display'+(empty?' empty':''); d.textContent=empty?'尚無備註':val;
     closeNotes(id); showToast('備註已儲存','success');
 }
 function saveDate(id,v) {
     const item=repairs.find(r=>r.id===id); if(!item) return;
-    item.completedAt=v; saveData(); updateStats(); showToast('完成日期已更新','success');
+    const old=item.completedAt; item.completedAt=v;
+    if(!saveData()){ item.completedAt=old; document.querySelector(`#card-${id} .completion-date-input`).value=old||''; return; }
+    updateStats(); showToast('完成日期已更新','success');
 }
+const reopenedAt = {};
 function cycleStatus(id) {
     const item=repairs.find(r=>r.id===id); if(!item) return;
+    const old={ status:item.status, completedAt:item.completedAt };
     item.status=STATUS[item.status]?.next||'pending';
-    if(item.status==='completed'&&!item.completedAt) item.completedAt=localDate();
-    saveData(); renderRepairs(); showToast(`狀態更新為「${STATUS[item.status].label}」`,'success');
+    // 重新完成時改記今天；一分鐘內切回來的當作手滑，保留原本的完成日期
+    if(item.status==='completed'&&!(item.completedAt&&Date.now()-reopenedAt[id]<60000)) item.completedAt=localDate();
+    if(!saveData()){ Object.assign(item,old); return; }
+    if(old.status==='completed') reopenedAt[id]=Date.now();
+    renderRepairs(); showToast(`狀態更新為「${STATUS[item.status].label}」`,'success');
 }
 function requestDelete(id) { pendingDeleteId=id; document.getElementById('deleteModal').classList.add('open'); }
 function closeModal() { document.getElementById('deleteModal').classList.remove('open'); pendingDeleteId=null; }
 
 document.getElementById('confirmDeleteBtn').addEventListener('click',()=>{
     if(!pendingDeleteId) return;
+    const before=repairs;
     repairs=repairs.filter(r=>r.id!==pendingDeleteId);
+    if(!saveData()){ repairs=before; closeModal(); return; }
     collapsedSet.delete(pendingDeleteId);
-    saveData(); renderRepairs(); closeModal(); showToast('維修紀錄已刪除','info');
+    renderRepairs(); closeModal(); showToast('維修紀錄已刪除','info');
 });
 document.getElementById('deleteModal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeModal(); });
 
@@ -649,7 +659,8 @@ document.getElementById('repairForm').addEventListener('submit',e=>{
     const description=descTA.value.trim();
     if(!location||!category||!equipment||!description){ showToast('請填寫所有必填欄位','error'); return; }
     repairs.unshift({ id:genId(), location,category,equipment,source,urgent,description, status:'pending',notes:'',completedAt:'',createdAt:new Date().toISOString() });
-    saveData(); renderRepairs(); e.target.reset();
+    if(!saveData()){ repairs.shift(); return; } // 沒存成功就保留表單內容，方便再試一次
+    renderRepairs(); e.target.reset();
     document.getElementById('u-normal').checked=true;
     descCounter.textContent='0 / 300'; descCounter.className='char-counter';
     showToast(urgent?'⚡ 緊急紀錄已新增':'維修紀錄已新增','success');
